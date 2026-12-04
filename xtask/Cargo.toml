@@ -1,5 +1,6 @@
 [package]
 name = "xtask"
+description = "Repository schema generation and verification"
 publish = false
 version.workspace = true
 edition.workspace = true

@@ -1,5 +1,6 @@
 [package]
 name = "weregopher-windows"
+description = "Bounded Windows file identity, Job ownership, named pipes, and process launch"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

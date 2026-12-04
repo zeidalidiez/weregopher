@@ -1624,6 +1624,23 @@ fn schema_check_detects_a_stale_generated_file() -> Result<(), Box<dyn std::erro
 }
 
 #[test]
+fn schema_check_rejects_an_unexpected_directory_entry() -> Result<(), Box<dyn std::error::Error>> {
+    let output = tempdir()?;
+    generate_schemas(output.path())?;
+    fs::write(output.path().join("notes.txt"), b"not a schema\n")?;
+
+    let message = match check_schemas(output.path()) {
+        Ok(()) => String::new(),
+        Err(error) => error.to_string(),
+    };
+    assert!(
+        message.contains("notes.txt"),
+        "unexpected schema entry must fail closed, got: {message}"
+    );
+    Ok(())
+}
+
+#[test]
 fn xtask_schema_command_generates_then_checks_the_repository_directory()
 -> Result<(), Box<dyn std::error::Error>> {
     let repository = tempdir()?;

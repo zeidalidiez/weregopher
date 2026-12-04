@@ -28,7 +28,7 @@
 1. Add a failing behavior test and run it.
 2. Implement the minimum code that passes.
 3. Run the focused test, then the full affected suite.
-4. Run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets --all-features -- -D warnings`, and `cargo test --workspace --all-features`.
+4. Run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets --all-features -- -D warnings`, `cargo test --workspace --all-targets --all-features`, `cargo test --workspace --doc`, and `cargo xtask schema --check`.
 5. Update schemas, ADRs, and requirement traceability when a public contract changes.
 
 ## Rust conventions

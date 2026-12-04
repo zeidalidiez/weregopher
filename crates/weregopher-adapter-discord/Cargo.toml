@@ -1,5 +1,6 @@
 [package]
 name = "weregopher-adapter-discord"
+description = "Discord smoke-marker transform and local certification report types"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

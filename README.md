@@ -91,19 +91,25 @@ desktop applications.
 ## Repository layout
 
 ```text
+bins/
+  weregopher/              Developer and user command-line interface
 crates/
-  weregopher-domain/       Canonical contracts and protocol types
-  weregopher-discovery/    Read-only installed-application discovery
-  weregopher-fingerprint/  Package records, classification, and manifests
-  weregopher-adapter-openai/  OpenAI G2 evidence and bounded app-server session groundwork
-  weregopher-renderer/     Portable immutable origin, lifecycle, and bridge authority
+  weregopher-adapter-discord/  Discord smoke-marker transform and certification reports
+  weregopher-adapter-openai/   OpenAI G2 evidence and bounded app-server session groundwork
+  weregopher-asar/             Bounded ASAR reading and deterministic rewriting
+  weregopher-domain/           Canonical contracts and protocol types
+  weregopher-discovery/        Read-only installed-application discovery
+  weregopher-fingerprint/      Package records, classification, and manifests
+  weregopher-renderer/         Portable immutable origin, lifecycle, and bridge authority
   weregopher-renderer-webview2/  Windows-only synthetic WebView2 renderer fixture
-  weregopher-runtime-protocol/  Bounded portable framing and session state
-  weregopher-transform/    Bounded semantic-transform planning and artifact verification
-  weregopher-windows/      Narrow Windows platform primitives
+  weregopher-runtime-protocol/ Bounded portable framing and session state
+  weregopher-transform/        Bounded semantic-transform planning and artifact verification
+  weregopher-windows/          Narrow Windows platform primitives
 docs/
   adr/                     Accepted architecture decisions
+  certification/           Local certification control-plane guides
   spec/                    Full transformation-runtime specification
+  testing/                 Protocol and OpenAI G2 test matrices
 schemas/                   Generated JSON Schemas
 xtask/                     Repository automation
 ```
@@ -123,13 +129,26 @@ CI.
 git clone https://github.com/zeidalidiez/weregopher.git
 cd weregopher
 
-cargo test --workspace --all-targets --all-features
-cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --all-features -- -D warnings
+cargo test --workspace --all-targets --all-features
+cargo test --workspace --doc
+cargo xtask schema --check
 ```
 
-The complete local gate also checks generated schemas, dependency policy, doctests,
-Rustdoc warnings, and locked release builds.
+Pass `--workspace` explicitly. The root manifest's default member is only
+`weregopher-domain`, so a bare `cargo test` or `cargo clippy` does not cover the
+rest of the workspace.
+
+The same local gate continues with Rustdoc warnings, dependency policy, and a locked
+release build:
+
+```bash
+RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps
+cargo install cargo-deny --locked --version 0.20.2
+cargo deny check
+cargo build --workspace --all-features --locked --release
+```
 
 For Windows transport or process changes, follow the
 [runtime protocol testing matrix](docs/testing/runtime-protocol-matrix.md). It
@@ -142,6 +161,31 @@ The separate [OpenAI G2 feasibility runbook](docs/testing/openai-g2-feasibility.
 stages exact installed-package inventory, preload, and app-server checks after hosted
 CI, keeps them serial on user-controlled Windows, and defines the final Windows 10/11
 tester matrix and evidence boundary required before G2 can pass.
+
+## Current command-line interface
+
+The `weregopher` binary currently implements four commands. Section 39 of the
+specification describes the later interface, including `discover`, `launch`, and
+`certify`. Those commands are not implemented.
+
+```bash
+weregopher fingerprint <package-root> \
+  --family openai.chatgpt \
+  --installation-kind portable \
+  --architecture x86_64
+
+weregopher transform discord-smoke <input.asar> <output.asar>
+```
+
+`fingerprint` reads a package directory and writes canonical package-tree and
+build-fingerprint JSON. It does not modify the package. `transform discord-smoke`
+reads a vendor ASAR and writes a new one. The output path must not already exist,
+and the command refuses to replace the input in place.
+
+`weregopher feasibility open-ai` and `weregopher live-smoke-discord` run on native
+Windows. Their flags, sequencing, and evidence limits are in the
+[OpenAI G2 feasibility runbook](docs/testing/openai-g2-feasibility.md) and the
+[Discord local certification control plane](docs/certification/discord-local-control-plane.md).
 
 ## Discord local certification control plane
 

@@ -16,9 +16,20 @@ Read `AGENTS.md`, the relevant architecture decisions, and the affected specific
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace --all-targets --all-features
+cargo test --workspace --doc
+cargo xtask schema --check
 ```
 
-Generated schemas must be reproducible and clean after `cargo xtask schema` once the schema generator is introduced.
+`cargo xtask schema` regenerates `schemas/` from the canonical Rust types.
+`cargo xtask schema --check` fails when a generated file is missing, stale, or when
+`schemas/` contains any other entry. Do not hand-edit those files.
+
+The root manifest's default member is only `weregopher-domain`. Verification commands
+need `--workspace`.
+
+The CI gate also denies Rustdoc warnings (`RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps`),
+checks dependency policy with `cargo deny` 0.20.2 (`cargo deny check`), and builds
+`cargo build --workspace --all-features --locked --release`.
 
 Windows protocol and process changes also follow the
 [runtime protocol testing matrix](docs/testing/runtime-protocol-matrix.md). Linux

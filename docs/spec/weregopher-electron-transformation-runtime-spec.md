@@ -8825,6 +8825,8 @@ Core adapter stability does not imply every third-party extension is compatible.
 
 # 38. Repository architecture
 
+The tree in this section is the target repository shape. The README records the crates, binaries, and documentation directories that exist now. Missing entries below are later work, not files the current build requires.
+
 ```text
 /
 ├── Cargo.toml
@@ -9014,6 +9016,8 @@ CEF remains an optional component and should not be pulled into default artifact
 
 ## 38.5 ADRs
 
+The accepted records in `docs/adr/` are canonical. The topic list below was an early plan and does not match those record numbers or titles. In particular, ADR 0001 records canonical contract authority, and ADR 0002 records the G0–G5 delivery gates.
+
 Required early ADRs:
 
 ```text
@@ -9034,6 +9038,8 @@ ADR-0010 OpenAI app-server proxy boundaries
 # 39. CLI and developer workflows
 
 `weregopher` is the authoritative scriptable interface. GUI tooling is optional.
+
+The commands in this section are the target interface. The current binary implements `fingerprint`, `transform discord-smoke`, `feasibility open-ai`, and `live-smoke-discord`. The repository README and the testing and certification guides document those commands and their limits.
 
 ## 39.1 Discovery
 

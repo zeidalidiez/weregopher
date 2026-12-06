@@ -1,5 +1,6 @@
 [package]
 name = "weregopher-asar"
+description = "Bounded integrity-checked Electron ASAR reading and rewriting"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
